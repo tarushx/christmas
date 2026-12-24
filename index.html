@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Bestie! 🎄✨</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fredoka (cute rounded headings) & Quicksand (friendly body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti for festive bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom Tailwind Configuration & Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF9F0',
+                        softRed: '#D9534F',
+                        berryRed: '#B83B38',
+                        sage: '#7A9A84',
+                        darkSage: '#567560',
+                        warmGold: '#E8B85C',
+                        cocoa: '#4A3728',
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Snow, Card Animations, and Glowing Effects -->
+    <style>
+        body {
+            background-color: #FFF9F0;
+            color: #4A3728;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#E8B85C 0.5px, transparent 0.5px), radial-gradient(#7A9A84 0.5px, #FFF9F0 0.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Snow Canvas stays behind content */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glowing festive button animation */
+        @keyframes softGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(232, 184, 92, 0.5), 0 8px 20px rgba(217, 83, 79, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(232, 184, 92, 0.85), 0 10px 25px rgba(217, 83, 79, 0.45);
+            }
+        }
+        .btn-glow {
+            animation: softGlow 2.8s infinite ease-in-out;
+        }
+
+        /* Envelope Open/Close Transition */
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, transform 0.6s ease;
+            transform: translateY(-10px);
+        }
+        .envelope-open .letter-content {
+            max-height: 900px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .envelope-open .envelope-seal {
+            transform: scale(0) rotate(45deg);
+            opacity: 0;
+        }
+        .envelope-seal {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 3D Flip Card Effect for Mini Gift Boxes */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Playful floating animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Background Falling Snow Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <main class="content-layer flex-grow w-full">
+
+        <!-- 1. HERO / GREETING SECTION -->
+        <section class="min-h-[92vh] flex flex-col items-center justify-center px-5 py-16 text-center">
+            <div class="max-w-3xl mx-auto bg-white/80 backdrop-blur-md p-8 sm:p-12 rounded-[2.5rem] shadow-xl border-4 border-white relative">
+                <!-- Cute Corner Decorations -->
+                <span class="text-4xl absolute -top-5 -left-4 rotate-[-15deg] animate-float select-none"> holly 🎄</span>
+                <span class="text-4xl absolute -top-5 -right-4 rotate-[15deg] animate-float select-none" style="animation-delay: 1s;">✨</span>
+
+                <div class="inline-block bg-sage/20 text-darkSage font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-full mb-5">
+                    Official Holiday Broadcast 🎅
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-bold text-softRed leading-tight mb-5 drop-shadow-sm">
+                    Merry Christmas,<br class="sm:hidden"> Bestie! 🎄✨
+                </h1>
+
+                <p class="text-lg sm:text-xl text-cocoa/90 font-medium max-w-xl mx-auto mb-10 leading-relaxed">
+                    I made you a little website because you're officially too iconic for a normal text.
+                </p>
+
+                <a href="#poll-section"
+                   class="btn-glow inline-flex items-center gap-2 bg-softRed hover:bg-berryRed text-white font-heading font-semibold text-lg sm:text-xl px-8 py-4 rounded-full transition-transform hover:scale-105 active:scale-95">
+                    Open Your Gift 🎁
+                </a>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="mt-10 text-sage animate-bounce text-sm font-semibold">
+                Scroll down, Santa's watching ↓
+            </div>
+        </section>
+
+        <!-- 2. FUNNY / PLAYFUL INTERACTIVE POLL -->
+        <section id="poll-section" class="py-20 px-5">
+            <div class="max-w-2xl mx-auto bg-white/90 backdrop-blur-sm rounded-[2rem] p-8 sm:p-12 shadow-lg border-2 border-warmGold/40 text-center relative overflow-hidden">
+                <span class="inline-block bg-warmGold/25 text-cocoa font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                    Legally Binding Poll ⚖️
+                </span>
+
+                <h2 class="text-2xl sm:text-4xl font-bold text-darkSage mb-3">
+                    First, an important legal question:
+                </h2>
+                <p class="text-lg sm:text-xl font-semibold text-cocoa mb-8">
+                    Are we best friends like frfr?
+                </p>
+
+                <!-- Arena for dodging button -->
+                <div id="poll-arena" class="relative min-h-[150px] sm:min-h-[120px] flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button id="yes-btn"
+                            class="z-10 bg-softRed hover:bg-berryRed text-white font-heading font-semibold text-lg px-7 py-3.5 rounded-full shadow-md transition-all hover:scale-105 active:scale-95">
+                        YES, obviously! 💖
+                    </button>
+
+                    <button id="no-btn"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-heading font-medium text-base px-6 py-3 rounded-full shadow-sm transition-all duration-150 select-none">
+                        No (I'm a Grinch)
+                    </button>
+                </div>
+
+                <!-- Dynamic funny tooltip / error message -->
+                <p id="poll-feedback" class="mt-4 min-h-[28px] text-sm sm:text-base font-bold text-softRed transition-opacity duration-300"></p>
+
+                <!-- Success message hidden until YES is clicked -->
+                <div id="yes-success" class="hidden mt-6 p-5 bg-sage/15 border-2 border-sage rounded-2xl">
+                    <p class="text-xl sm:text-2xl font-heading font-bold text-darkSage">
+                        Good choice. You're stuck with me now! 🎅
+                    </p>
+                    <p class="text-sm text-cocoa/80 mt-1 font-medium">
+                        (No refunds, no exchanges, lifetime warranty on memes.)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HEARTFELT LETTER SECTION (Clickable Envelope) -->
+        <section id="letter-section" class="py-20 px-5">
+            <div class="max-w-2xl mx-auto text-center mb-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-softRed mb-2">
+                    A Little Note For You 💌
+                </h2>
+                <p class="text-cocoa/80 font-medium">
+                    Tap the card below to unfold it!
+                </p>
+            </div>
+
+            <div id="letter-envelope"
+                 role="button"
+                 tabindex="0"
+                 class="max-w-2xl mx-auto bg-gradient-to-br from-[#FFFDF9] to-[#FBF3E4] rounded-[2rem] shadow-xl border-4 border-warmGold/50 p-6 sm:p-10 cursor-pointer transition-transform hover:scale-[1.01] relative">
+                
+                <!-- Closed State Header -->
+                <div class="flex flex-col items-center justify-center py-4">
+                    <div class="envelope-seal w-16 h-16 bg-softRed text-white rounded-full flex items-center justify-center text-3xl shadow-lg mb-4 border-4 border-cream">
+                        ❤️
+                    </div>
+                    <h3 id="letter-prompt" class="font-heading text-xl sm:text-2xl font-bold text-cocoa">
+                        Click to Open Your Christmas Card ✨
+                    </h3>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sage mt-2">
+                        From: Your Fav(or not so fav) Chaos Coordinator
+                    </span>
+                </div>
+
+                <!-- Unfolding Letter Content -->
+                <div class="letter-content text-left">
+                    <div class="border-t-2 border-dashed border-warmGold/60 my-5"></div>
+                    <div class="space-y-4 text-cocoa text-base sm:text-lg leading-relaxed font-medium px-1 sm:px-3">
+                        <p class="font-heading text-xl text-softRed font-bold">
+                            To rudypudy,
+                        </p>
+                        <p>
+                            Merry Christmas! Jokes aside, I just wanted to take a second to tell you how ridiculously important you are to me. You make the chaotic days way easier, the funny moments ten times louder, and life just genuinely better by being in it.
+                        </p>
+                        <p>
+                            I never, ever wanna lose you you're basically my chosen family (and let's be honest, you know too many of my secrets to leave anyway). Thank you for being my safe space, my partner in crime, and the best friend anyone could ask for.
+                        </p>
+                        <p>
+                            Here's to a million more laughs, late-night rants, and questionable decisions together. Love you loads! ❤️
+                        </p>
+                        <p class="font-heading text-right text-darkSage text-lg pt-3">
+                            — bunny(im still angry)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE MINI GIFT BOXES (Flip Cards) -->
+        <section id="gifts-section" class="py-20 px-5">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <span class="inline-block bg-softRed/15 text-softRed font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                    Certified Facts
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-darkSage mb-3">
+                    Reasons You're Literally The Best 🎁
+                </h2>
+                <p class="text-cocoa/80 font-medium">
+                    Tap each gift box to unwrap a reason!
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Gift 1 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-softRed text-white flex flex-col items-center justify-center p-6 shadow-lg border-4 border-white">
+                            <span class="text-5xl mb-3">🎁</span>
+                            <span class="font-heading font-bold text-lg">Gift #1</span>
+                            <span class="text-xs opacity-90 mt-1">Tap to unwrap</span>
+                        </div>
+                        <div class="flip-card-back bg-white text-cocoa flex flex-col items-center justify-center p-6 shadow-lg border-4 border-softRed">
+                            <span class="text-3xl mb-2">😂</span>
+                            <h3 class="font-heading font-bold text-lg text-softRed mb-1">1. Elite Taste in Memes</h3>
+                            <p class="text-sm font-medium">Our humor is broken in the exact same way.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift 2 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-sage text-white flex flex-col items-center justify-center p-6 shadow-lg border-4 border-white">
+                            <span class="text-5xl mb-3">🎀</span>
+                            <span class="font-heading font-bold text-lg">Gift #2</span>
+                            <span class="text-xs opacity-90 mt-1">Tap to unwrap</span>
+                        </div>
+                        <div class="flip-card-back bg-white text-cocoa flex flex-col items-center justify-center p-6 shadow-lg border-4 border-sage">
+                            <span class="text-3xl mb-2">🎙️</span>
+                            <h3 class="font-heading font-bold text-lg text-darkSage mb-1">2. Voice Note Champion</h3>
+                            <p class="text-sm font-medium">Always listens to my 10-minute rambling podcasts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift 3 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-warmGold text-cocoa flex flex-col items-center justify-center p-6 shadow-lg border-4 border-white">
+                            <span class="text-5xl mb-3">🎄</span>
+                            <span class="font-heading font-bold text-lg">Gift #3</span>
+                            <span class="text-xs opacity-80 mt-1">Tap to unwrap</span>
+                        </div>
+                        <div class="flip-card-back bg-white text-cocoa flex flex-col items-center justify-center p-6 shadow-lg border-4 border-warmGold">
+                            <span class="text-3xl mb-2">✨</span>
+                            <h3 class="font-heading font-bold text-lg text-[#C48F29] mb-1">3. Certified Hilarious</h3>
+                            <p class="text-sm font-medium">Literally the funniest person I know. Free therapy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift 4 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-berryRed text-white flex flex-col items-center justify-center p-6 shadow-lg border-4 border-white">
+                            <span class="text-5xl mb-3">💝</span>
+                            <span class="font-heading font-bold text-lg">Gift #4</span>
+                            <span class="text-xs opacity-90 mt-1">Tap to unwrap</span>
+                        </div>
+                        <div class="flip-card-back bg-white text-cocoa flex flex-col items-center justify-center p-6 shadow-lg border-4 border-berryRed">
+                            <span class="text-3xl mb-2">🤝</span>
+                            <h3 class="font-heading font-bold text-lg text-berryRed mb-1">4. Ride or Die Forever</h3>
+                            <p class="text-sm font-medium">No matter how crazy life gets, you're my person.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="content-layer bg-white/80 backdrop-blur-md border-t-2 border-warmGold/30 py-10 px-5 text-center mt-10">
+        <div class="max-w-xl mx-auto">
+            <p class="font-heading text-lg sm:text-xl font-bold text-cocoa mb-5">
+                Made with way too much hot cocoa & love for my best friend. Merry Christmas! 🎄❄️
+            </p>
+            <button id="celebrate-btn"
+                    class="bg-sage hover:bg-darkSage text-white font-heading font-semibold px-6 py-3 rounded-full shadow-md transition-transform hover:scale-105 active:scale-95">
+                More Confetti & Cheer! 🎉
+            </button>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        /* ==========================================
+           1. GENTLE FALLING SNOW CANVAS ANIMATION
+           ========================================== */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(75, Math.floor(window.innerWidth / 15));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3.5 + 1.5,
+                    speed: Math.random() * 1.2 + 0.4,
+                    drift: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.3
+                });
+            }
+        }
+
+        function drawSnowflakes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.shadowColor = 'rgba(217, 83, 79, 0.1)';
+                ctx.fill();
+
+                // Update position
+                flake.y += flake.speed;
+                flake.x += flake.drift;
+
+                // Loop back to top
+                if (flake.y > canvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * canvas.width;
+                }
+                if (flake.x > canvas.width) flake.x = 0;
+                if (flake.x < 0) flake.x = canvas.width;
+            });
+            requestAnimationFrame(drawSnowflakes);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSnowflakes();
+        });
+
+        window.onload = function () {
+            resizeCanvas();
+            createSnowflakes();
+            drawSnowflakes();
+        };
+
+        /* ==========================================
+           2. FESTIVE CONFETTI HELPER
+           ========================================== */
+        function fireFestiveConfetti() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#D9534F', '#7A9A84', '#E8B85C', '#FFF9F0'];
+            
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.65 },
+                colors: colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 40,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 40,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 200);
+        }
+
+        /* ==========================================
+           3. PLAYFUL "NO" BUTTON DODGE LOGIC
+           ========================================== */
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const pollArena = document.getElementById('poll-arena');
+        const pollFeedback = document.getElementById('poll-feedback');
+        const yesSuccess = document.getElementById('yes-success');
+
+        const funnyMessages = [
+            "Nice try! 😜",
+            "Error: friendship contract is binding.",
+            "Santa saw that click attempt... 🎅",
+            "Button is temporarily out of order!",
+            "You really thought I'd let you click that?",
+            "Grinch mode has been disabled. 🎄"
+        ];
+        let msgIndex = 0;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+            
+            // Make sure button positions freely inside the poll arena
+            const arenaRect = pollArena.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxX = Math.max(20, arenaRect.width - btnRect.width - 10);
+            const maxY = Math.max(20, arenaRect.height - btnRect.height - 10);
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            // Show funny message
+            pollFeedback.textContent = funnyMessages[msgIndex];
+            msgIndex = (msgIndex + 1) % funnyMessages.length;
+        }
+
+        noBtn.addEventListener('mouseenter', dodgeNoButton);
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        yesBtn.addEventListener('click', () => {
+            fireFestiveConfetti();
+            yesSuccess.classList.remove('hidden');
+            noBtn.style.display = 'none';
+            pollFeedback.textContent = '';
+            yesBtn.textContent = "Besties Forever! 💖✨";
+        });
+
+        /* ==========================================
+           4. CLICKABLE CHRISTMAS ENVELOPE
+           ========================================== */
+        const letterEnvelope = document.getElementById('letter-envelope');
+        const letterPrompt = document.getElementById('letter-prompt');
+
+        function toggleLetter() {
+            const isOpen = letterEnvelope.classList.toggle('envelope-open');
+            letterPrompt.textContent = isOpen
+                ? "Merry Christmas, Bestie! 🎄"
+                : "Click to Open Your Christmas Card ✨";
+        }
+
+        letterEnvelope.addEventListener('click', toggleLetter);
+        letterEnvelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleLetter();
+            }
+        });
+
+        /* ==========================================
+           5. FOOTER CELEBRATE BUTTON
+           ========================================== */
+        document.getElementById('celebrate-btn').addEventListener('click', fireFestiveConfetti);
+    </script>
+</body>
+</html>
